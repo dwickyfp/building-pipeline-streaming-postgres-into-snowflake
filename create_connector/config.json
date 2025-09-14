@@ -1,0 +1,31 @@
+{
+    "name": "sink-snowflake",
+    "config": {
+        "name": "sink-snowflake",
+        "connector.class": "com.snowflake.kafka.connector.SnowflakeSinkConnector",
+        "tasks.max": "1",
+        "topics": "transactions_landing",
+        "snowflake.topic2table.map": "transactions_landing:transactions_landing",
+        "input.data.format": "JSON",
+        "buffer.count.records": "10000",
+        "buffer.flush.time": "60",
+        "buffer.size.bytes": "5000000",
+        "snowflake.url.name": "IIWVNPA-XB38318.snowflakecomputing.com",
+        "snowflake.warehouse": "WH_STREAM_CONNECT",
+        "snowflake.user.name": "KAFKA_CONNECTOR_USER",
+        "snowflake.private.key": "",
+        "snowflake.private.key.passphrase": "123456",
+        "snowflake.database.name": "KAFKA_DB",
+        "snowflake.schema.name": "LANDING_DATA",
+        "snowflake.role.name": "KAFKA_CONNECTOR_ROLE",
+        "snowflake.ingestion.method": "SNOWPIPE_STREAMING",
+        "snowflake.enable.schematization": "true",
+        "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+        "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+        "key.converter.schemas.enable": "false",
+        "value.converter.schemas.enable": "false",
+        "errors.tolerance": "all",
+        "errors.log.enable": "true",
+        "behavior.on.null.values": "IGNORE"
+    }
+}
